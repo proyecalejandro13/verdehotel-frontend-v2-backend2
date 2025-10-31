@@ -1,0 +1,15 @@
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.loading {
+  text-align: center;
+  margin: 20px;
+}
+
+.comentario-card {
+  margin-bottom: 15px;
+  padding: 10px;
+}

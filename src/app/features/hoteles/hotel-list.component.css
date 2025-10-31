@@ -1,0 +1,128 @@
+.contenedor {
+  padding: 30px;
+  text-align: center;
+  background-color: #f9fff9;
+  min-height: 100vh;
+}
+
+.titulo {
+  font-weight: bold;
+  color: #2f6b2f;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.btn-agregar {
+  margin-bottom: 30px;
+  border-radius: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+  padding: 10px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+mat-card-title {
+  font-weight: 600;
+  color: #2f6b2f;
+}
+
+mat-card-subtitle {
+  color: #555;
+  font-size: 14px;
+}
+
+mat-card-content p {
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+mat-card-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+button {
+  border-radius: 20px;
+  min-width: 90px;
+}
+
+.btn-ver mat-icon {
+  color: #1e88e5;
+}
+
+.btn-editar mat-icon {
+  color: #fb8c00;
+}
+
+.btn-eliminar mat-icon {
+  color: #e53935;
+}
+.contenedor-lista {
+  padding: 24px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #2f6b2f;
+  margin: 0;
+}
+
+.hotel-card {
+  margin-bottom: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.hotel-card:hover {
+  transform: scale(1.01);
+}
+
+mat-card-content p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #333;
+  margin: 4px 0;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  font-size: 18px;
+  color: gray;
+  margin-top: 30px;
+}

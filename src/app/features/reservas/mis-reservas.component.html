@@ -1,0 +1,36 @@
+<div class="reservas-container">
+  <h2>Mis Reservas</h2>
+
+  <button (click)="cargarReservas()">Recargar</button>
+
+  <div *ngIf="loading">Cargando...</div>
+  <div *ngIf="!loading && reservas.length === 0">No tienes reservas.</div>
+
+  <table *ngIf="!loading && reservas.length > 0" class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Habitación</th>
+        <th>Hotel</th>
+        <th>Fecha Inicio</th>
+        <th>Fecha Fin</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of reservas">
+        <td>{{ r.id }}</td>
+        <td>{{ r.habitacion?.numero }}</td>
+        <td>{{ r.habitacion?.hotel?.nombre || '-' }}</td>
+        <td>{{ r.fechaInicio | date }}</td>
+        <td>{{ r.fechaFin | date }}</td>
+        <td>{{ r.estado }}</td>
+        <td>
+          <button (click)="cancelar(r.id)" class="btn btn-danger btn-sm">Cancelar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

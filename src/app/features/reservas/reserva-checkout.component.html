@@ -1,0 +1,53 @@
+<h2 mat-dialog-title>{{ data ? 'Editar Reserva' : 'Nueva Reserva' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSave()" mat-dialog-content class="reserva-form">
+
+  <div class="fila">
+    <mat-form-field appearance="fill" class="full">
+      <mat-label>Habitación</mat-label>
+      <mat-select formControlName="habitacionId" required>
+        <mat-option *ngFor="let h of habitaciones" [value]="h.id">
+          N°{{h.numero}} - {{h.tipo}} (S/{{h.precio}})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="fila">
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha inicio</mat-label>
+      <input matInput [matDatepicker]="p1" formControlName="fechaInicio" required>
+      <mat-datepicker-toggle matSuffix [for]="p1"></mat-datepicker-toggle>
+      <mat-datepicker #p1></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha fin</mat-label>
+      <input matInput [matDatepicker]="p2" formControlName="fechaFin" required>
+      <mat-datepicker-toggle matSuffix [for]="p2"></mat-datepicker-toggle>
+      <mat-datepicker #p2></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div class="fila">
+    <mat-form-field appearance="fill" class="full">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado" required>
+        <mat-option value="PENDIENTE">PENDIENTE</mat-option>
+        <mat-option value="CONFIRMADA">CONFIRMADA</mat-option>
+        <mat-option value="CANCELADA">CANCELADA</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="nota" *ngIf="data?.id">
+    <small>Editando reserva #{{data.id}} — los cambios se aplicarán al cerrar.</small>
+  </div>
+</form>
+
+<mat-dialog-actions align="end" class="acciones">
+  <button mat-stroked-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="onSave()">
+    {{ data ? 'Guardar cambios' : 'Crear reserva' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,41 @@
+<div class="contenedor-lista">
+  <div class="encabezado">
+    <h2>🏨 Lista de Hoteles</h2>
+    <button mat-raised-button color="primary" routerLink="/hoteles/agregar">
+      ➕ Agregar Hotel
+    </button>
+  </div>
+
+  <div *ngIf="hoteles?.length; else sinHoteles">
+    <mat-card *ngFor="let h of hoteles" class="hotel-card">
+      <mat-card-header>
+        <mat-card-title>{{ h.nombre }}</mat-card-title>
+        <mat-card-subtitle>{{ h.ciudad }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p><mat-icon color="accent">--</mat-icon> {{ h.direccion }}</p>
+        <p><mat-icon color="warn">--</mat-icon> {{ h.estrellas }} estrellas</p>
+        <p><mat-icon color="primary">--</mat-icon> {{ h.precio | currency:'PEN' }}</p>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-stroked-button color="primary" [routerLink]="['/hoteles', h.id]">
+          <mat-icon>--</mat-icon> Ver
+        </button>
+
+        <button mat-stroked-button color="accent" [routerLink]="['/hoteles/editar', h.id]">
+          <mat-icon>--</mat-icon> Editar
+        </button>
+
+        <button mat-stroked-button color="warn" [routerLink]="['/hoteles/eliminar', h.id]">
+          <mat-icon>delete</mat-icon> Eliminar
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <ng-template #sinHoteles>
+    <p class="mensaje-vacio">No hay hoteles registrados.</p>
+  </ng-template>
+</div>

@@ -1,0 +1,29 @@
+<div class="contenedor-principal">
+  <h2>Galería de Hoteles</h2>
+
+  <div *ngIf="imagenes.length === 0 && !cargando" class="no-data">
+    <p>No se encontraron imágenes registradas.</p>
+  </div>
+
+  <div *ngIf="cargando" class="cargando">
+    <p>Cargando imágenes...</p>
+  </div>
+
+  <div class="galeria">
+    <div class="tarjeta" *ngFor="let img of imagenes">
+      <img [src]="img.imagenUrl" alt="Imagen de {{ img.nombreHotel }}" />
+      <div class="info">
+        <h3>{{ img.nombreHotel }}</h3>
+        <p><strong>Habitación:</strong> {{ img.nombreHabitacion }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+  <div class="spinner">
+    <mat-spinner></mat-spinner>
+    <p>Cargando imágenes...</p>
+  </div>
+</ng-template>
+</div>
+

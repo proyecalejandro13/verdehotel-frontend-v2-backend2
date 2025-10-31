@@ -1,0 +1,287 @@
+/* Fondo general */
+body, :host {
+  background-color: #f7f9f2;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Título principal */
+h2 {
+  color: #1b5e20;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  border-bottom: 3px solid #66bb6a;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+/* Botón de nuevo usuario */
+button.nuevo {
+  background-color: #388e3c;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.nuevo:hover {
+  background-color: #2e7d32;
+}
+
+/* Contenedor de tabla */
+.table-container {
+  margin-top: 15px;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+thead {
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+th, td {
+  text-align: center;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #f1f8e9;
+}
+
+/* Botones de acción */
+button {
+  margin: 0 4px;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.editar {
+  background-color: #0288d1;
+  color: white;
+}
+
+button.editar:hover {
+  background-color: #0277bd;
+}
+
+button.eliminar {
+  background-color: #d32f2f;
+  color: white;
+}
+
+button.eliminar:hover {
+  background-color: #b71c1c;
+}
+
+/* Formulario de edición */
+.form-editar {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  max-width: 450px;
+}
+
+.form-editar h3 {
+  margin-bottom: 1rem;
+  color: #2e7d32;
+}
+
+.form-editar label {
+  display: block;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  color: #444;
+}
+
+.form-editar input, 
+.form-editar select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.form-editar button {
+  margin-top: 12px;
+  width: 48%;
+}
+
+button.guardar {
+  background-color: #43a047;
+  color: white;
+}
+
+button.guardar:hover {
+  background-color: #2e7d32;
+}
+
+button.cancelar {
+  background-color: #757575;
+  color: white;
+}
+
+button.cancelar:hover {
+  background-color: #616161;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  th {
+    background-color: #388e3c;
+    color: #fff;
+  }
+
+  td {
+    border: none;
+    padding: 10px;
+    text-align: left;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+}
+/* Botones de acción en tabla */
+button.editar {
+  background: linear-gradient(135deg, #0288d1, #03a9f4);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+button.editar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(3, 169, 244, 0.4);
+  background: linear-gradient(135deg, #0277bd, #29b6f6);
+}
+
+button.eliminar {
+  background: linear-gradient(135deg, #d32f2f, #f44336);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+button.eliminar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+  background: linear-gradient(135deg, #b71c1c, #e53935);
+}
+
+/* Botón Nuevo Usuario */
+button.nuevo {
+  background: linear-gradient(135deg, #388e3c, #66bb6a);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+button.nuevo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 187, 106, 0.4);
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+}
+
+/* Botones del formulario (Guardar / Cancelar) */
+button.guardar {
+  background: linear-gradient(135deg, #43a047, #66bb6a);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+button.guardar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+button.cancelar {
+  background: #757575;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button.cancelar:hover {
+  background: #616161;
+  transform: translateY(-2px);
+}
+
+/* Ajustes generales de tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+thead {
+  background-color: #2e7d32;
+  color: white;
+}
+
+th, td {
+  text-align: center;
+  padding: 12px;
+}
+
+tr:hover {
+  background-color: #f1f8e9;
+}

@@ -1,0 +1,28 @@
+<div class="container mt-4 contenedor-crear">
+  <h2>➕ Crear Nuevo Usuario</h2>
+
+  <form (ngSubmit)="guardarUsuario()">
+    <div class="form-group mb-3">
+      <label>Username:</label>
+      <input [(ngModel)]="usuario.username" name="username"
+             class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Password:</label>
+      <input [(ngModel)]="usuario.password" type="password"
+             name="password" class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Rol:</label>
+      <select [(ngModel)]="usuario.role" name="role" class="form-select">
+        <option value="USER">Usuario</option>
+        <option value="ADMIN">Administrador</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary me-2">Guardar</button>
+    <button type="button" routerLink="/usuarios" class="btn btn-secondary">Cancelar</button>
+  </form>
+</div>

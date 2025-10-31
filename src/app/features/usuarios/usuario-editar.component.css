@@ -1,0 +1,114 @@
+/* Contenedor Editar Usuario */
+.contenedor-editar {
+  max-width: 480px;
+  margin: 40px auto;
+  background: #fff3e0; /* naranja suave */
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+.contenedor-editar:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Encabezado */
+h2 {
+  font-weight: 700;
+  font-size: 1.7rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #ff9800;
+}
+
+/* Campos del formulario */
+.form-group,
+.mb-3 {
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: 500;
+  color: #495057;
+  display: block;
+  margin-bottom: 5px;
+}
+
+input.form-control,
+select.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffcc80;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+input.form-control:focus,
+select.form-select:focus {
+  border-color: #ff9800;
+  box-shadow: 0 0 5px rgba(255, 152, 0, 0.25);
+}
+
+/* Botones */
+button.btn-primary {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+  border: none;
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+button.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+}
+
+button.btn-secondary {
+  background: #6c757d;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: white;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+button.btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* Botones alineados */
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .contenedor-editar {
+    padding: 20px 15px;
+    margin: 30px 10px;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .form-buttons button {
+    width: 100%;
+  }
+
+  .form-buttons button + button {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}

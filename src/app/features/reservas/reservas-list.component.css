@@ -1,0 +1,82 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #1a2a3a;
+  text-align: center;
+  font-weight: 700;
+}
+
+.reserva-card {
+  margin-bottom: 1rem;
+}
+
+.botones, .acciones {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .15s ease;
+}
+
+.btn-custom:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Colores específicos */
+.btn-pdf {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.btn-edit {
+  background-color: #ffc107;
+  color: black;
+}
+
+.btn-cancel {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-export {
+  background-color: #198754;
+  color: white;
+}
+
+.btn-new {
+  background-color: #20c997;
+  color: white;
+}
+
+.vacio {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.cargando {
+  text-align: center;
+  font-style: italic;
+  color: gray;
+}
+

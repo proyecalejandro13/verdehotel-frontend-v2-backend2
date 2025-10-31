@@ -1,0 +1,37 @@
+<div class="contenedor">
+  <h2>Gestión de Imágenes de Hoteles</h2>
+
+  <div class="formulario">
+    <h4>Agregar Nueva Imagen</h4>
+
+    <label>Selecciona un hotel:</label>
+    <select [(ngModel)]="nuevaImagen.hotelId" name="hotelId">
+      <option *ngFor="let h of hoteles" [value]="h.id">{{ h.nombre }}</option>
+    </select>
+
+    <input type="text" placeholder="URL de la Imagen" [(ngModel)]="nuevaImagen.url">
+
+    <div class="botones">
+      <button (click)="guardarImagen()">Guardar Imagen</button>
+      <button (click)="nuevaImagen = { url: '', hotelId: 0 }; imagenPreview = null;">Limpiar</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div *ngIf="loading" class="spinner">Cargando...</div>
+
+  <div *ngIf="!loading && imagenes.length === 0" class="no-data">
+    No hay imágenes registradas.
+  </div>
+
+  <div class="galeria">
+    <div class="card" *ngFor="let img of imagenes">
+      <img [src]="img.url" alt="Hotel {{ img.hotel?.nombre }}">
+      <div class="card-body">
+        <h4>{{ img.hotel?.nombre || 'Sin hotel' }}</h4>
+        <button class="eliminar" (click)="eliminarImagen(img.id!)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<h2>🧾 Mis Reservas</h2>
+
+<div *ngIf="loading" class="cargando">Cargando reservas...</div>
+
+<div *ngIf="!loading && reservas.length === 0" class="vacio">
+  No tienes reservas todavía.
+</div>
+
+<div *ngFor="let r of reservas" class="card reserva-card">
+  <h4>Habitación {{ r.habitacion.numero }} ({{ r.habitacion.tipo }})</h4>
+  <p><b>Inicio:</b> {{ r.fechaInicio | date:'yyyy-MM-dd' }}</p>
+  <p><b>Fin:</b> {{ r.fechaFin | date:'yyyy-MM-dd' }}</p>
+  <p><b>Precio:</b> {{ r.habitacion.precio }} USD</p>
+  <p><b>Estado:</b> {{ r.estado }}</p>
+
+  <div class="botones">
+    <button class="btn-custom btn-pdf" (click)="downloadPdf(r)">📄 Factura PDF</button>
+    <button class="btn-custom btn-edit" (click)="editarReserva(r)">✏️ Editar</button>
+    <button class="btn-custom btn-cancel" (click)="cancelar(r.id)">❌ Cancelar</button>
+  </div>
+</div>
+
+<div class="acciones">
+  <button class="btn-custom btn-new" (click)="openCheckout()">🛎️ Nueva Reserva</button>
+  <button class="btn-custom btn-export" (click)="exportExcel()">📊 Exportar a Excel</button>
+</div>
+

@@ -1,0 +1,15 @@
+<div class="container">
+  <h2>🛎️ Servicios Disponibles</h2>
+
+  <div *ngIf="loading" class="loading">Cargando servicios...</div>
+
+  <mat-card *ngFor="let s of servicios" class="servicio-card">
+    <mat-card-title>{{ s.nombre }}</mat-card-title>
+    <mat-card-content>
+      <p>{{ s.descripcion }}</p>
+      <strong>💲 {{ s.precio.toFixed(2) }}</strong>
+      <br>
+      <small>🏨 Hotel ID: {{ s.hotelId }}</small>
+    </mat-card-content>
+  </mat-card>
+</div>

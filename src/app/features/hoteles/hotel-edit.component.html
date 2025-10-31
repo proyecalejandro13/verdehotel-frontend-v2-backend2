@@ -1,0 +1,39 @@
+<div class="form-container">
+  <mat-card>
+    <mat-card-title>✏️ Editar Hotel</mat-card-title>
+
+    <mat-card-content>
+      <form>
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput [(ngModel)]="hotel.nombre" name="nombre">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ciudad</mat-label>
+          <input matInput [(ngModel)]="hotel.ciudad" name="ciudad">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Dirección</mat-label>
+          <input matInput [(ngModel)]="hotel.direccion" name="direccion">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estrellas</mat-label>
+          <input matInput type="number" [(ngModel)]="hotel.estrellas" name="estrellas" min="1" max="5">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Precio Promedio (PEN)</mat-label>
+          <input matInput type="number" [(ngModel)]="hotel.precio" name="precio">
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button color="warn" routerLink="/hoteles">Cancelar</button>
+      <button mat-raised-button color="primary" (click)="actualizar()">Actualizar</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

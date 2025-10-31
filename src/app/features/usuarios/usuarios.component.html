@@ -1,0 +1,69 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Gestión de Usuarios</h2>
+
+  <button class="nuevo mb-3" routerLink="/usuarios/crear">➕ Nuevo Usuario</button>
+
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <table *ngIf="!loading && usuarios.length > 0" class="table table-striped table-bordered shadow-sm">
+    <thead class="table-dark text-center">
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Rol</th>
+        <th>Fecha Creación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of usuarios" class="text-center align-middle">
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ u.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>
+          <button class="editar btn-sm me-2" [routerLink]="['/usuarios/editar', u.id]">Editar</button>
+          <button class="eliminar btn-sm" (click)="eliminarUsuario(u.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+<!--
+  <div *ngIf="!loading && usuarios.length === 0" class="alert alert-info text-center">
+    No hay usuarios registrados.
+  </div>
+
+  <div *ngIf="usuarioSeleccionado.username !== undefined" class="card mt-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ modoEdicion ? 'Editar Usuario' : 'Nuevo Usuario' }}</h5>
+
+      <form (ngSubmit)="guardarUsuario()">
+        <div class="mb-3">
+          <label>Username:</label>
+          <input [(ngModel)]="usuarioSeleccionado.username" name="username" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Password:</label>
+          <input [(ngModel)]="usuarioSeleccionado.password" name="password" type="password" class="form-control" [required]="!modoEdicion">
+        </div>
+
+        <div class="mb-3">
+          <label>Rol:</label>
+          <select [(ngModel)]="usuarioSeleccionado.role" name="role" class="form-select">
+            <option value="USER">Usuario</option>
+            <option value="ADMIN">Administrador</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary me-2" type="submit">Guardar</button>
+        <button class="btn btn-secondary" type="button" (click)="usuarioSeleccionado = {}">Cancelar</button>
+      </form>
+    </div>
+  </div>-->
+</div>

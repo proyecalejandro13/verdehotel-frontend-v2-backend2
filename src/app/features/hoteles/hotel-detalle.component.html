@@ -1,0 +1,71 @@
+<div *ngIf="hotel; else cargando" class="detalle-container">
+  <mat-card class="detalle-card">
+    <mat-card-header>
+      <mat-card-title>{{ hotel.nombre }}</mat-card-title>
+      <mat-card-subtitle>{{ hotel.ciudad }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="info-basica">
+        <p>
+          <mat-icon color="primary">place</mat-icon>
+          <strong>Ubicación:</strong> {{ hotel.direccion }}
+        </p>
+        <p>
+          <mat-icon color="warn">star</mat-icon>
+          <strong>Estrellas:</strong> {{ hotel.estrellas }}
+        </p>
+        <p>
+          <mat-icon color="accent">attach_money</mat-icon>
+          <strong>Precio promedio:</strong> {{ hotel.precio | currency:'PEN' }}
+        </p>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <h3><mat-icon color="primary">bed</mat-icon> Habitaciones</h3>
+      <div *ngIf="hotel.habitaciones?.length; else sinHabitaciones">
+        <mat-card class="habitacion-card" *ngFor="let hab of hotel.habitaciones">
+          <p><strong>N°{{hab.numero}}</strong> — {{hab.tipo}} — S/{{hab.precio}}</p>
+          <p>
+            <mat-icon [color]="hab.disponible ? 'primary' : 'warn'">
+              {{ hab.disponible ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+            {{ hab.disponible ? 'Disponible' : 'Ocupada' }}
+          </p>
+        </mat-card>
+      </div>
+      <ng-template #sinHabitaciones>
+        <p>No hay habitaciones registradas.</p>
+      </ng-template>
+
+      <mat-divider></mat-divider>
+
+      <h3><mat-icon color="primary">room_service</mat-icon> Servicios</h3>
+      <div *ngIf="hotel.servicios?.length; else sinServicios">
+        <ul>
+          <li *ngFor="let s of hotel.servicios">
+            <mat-icon color="accent">check_circle</mat-icon>
+            {{s.nombre}} — {{s.descripcion}}
+          </li>
+        </ul>
+      </div>
+      <ng-template #sinServicios>
+        <p>No hay servicios disponibles.</p>
+      </ng-template>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-raised-button color="primary" routerLink="/hoteles">
+        <mat-icon>arrow_back</mat-icon> Volver
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<ng-template #cargando>
+  <div class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Cargando información del hotel...</p>
+  </div>
+</ng-template>

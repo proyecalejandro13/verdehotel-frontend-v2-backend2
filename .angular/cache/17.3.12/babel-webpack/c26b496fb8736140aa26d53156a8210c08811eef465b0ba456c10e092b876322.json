@@ -1,0 +1,1 @@
+{"ast":null,"code":"{\n  \"/api\";\n  {\n    \"target\";\n    \"http://localhost:8091\", \"secure\";\n    false, \"changeOrigin\";\n    true, \"logLevel\";\n    \"info\";\n  }\n}","map":null,"metadata":{},"sourceType":"script","externalDependencies":[]}

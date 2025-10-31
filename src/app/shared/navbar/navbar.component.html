@@ -1,0 +1,33 @@
+<mat-toolbar color="primary" class="mat-elevation-z4">
+  <span class="brand">VerdeHotel 🌿</span>
+  <span class="spacer"></span>
+
+  <!-- 🔹 ADMIN -->
+  <ng-container *ngIf="isAdmin() && isLogged()">
+    <a mat-button routerLink="/hoteles">Hoteles</a>
+    <a mat-button routerLink="/reservas">Reservas</a>
+    <a mat-button routerLink="/pagos">Pagos</a>
+    <a mat-button routerLink="/usuarios">Usuarios</a>
+    <a mat-button routerLink="/admin/imagenes">Imágenes</a>
+  </ng-container>
+
+  <!-- 🔹 USUARIO -->
+  <ng-container *ngIf="isUser() && isLogged()">
+    <a mat-button routerLink="/habitaciones">Habitaciones</a>
+    <a mat-button routerLink="/comentarios">Comentarios</a>
+    <a mat-button routerLink="/servicios">Servicios</a>
+     <a mat-button routerLink="/imagenes">Imagen</a>
+  </ng-container>
+
+  <!-- 🔹 Mostrar nombre -->
+  <span *ngIf="isLogged()" class="username">
+    {{ auth.getUsuarioActual()?.username }}
+  </span>
+
+  <!-- 🔹 Iniciar sesión -->
+  <a mat-button *ngIf="!isLogged()" routerLink="/auth/login">Ingresar</a>
+
+  <!-- 🔹 Logout -->
+  <button mat-button *ngIf="isLogged()" (click)="logout()" color="warn">Cerrar</button>
+</mat-toolbar>
+

@@ -1,0 +1,13 @@
+<div class="container">
+  <h2>🗣️ Opiniones de Nuestros Huéspedes</h2>
+
+  <div *ngIf="loading" class="loading">Cargando comentarios...</div>
+
+  <mat-card *ngFor="let c of comentarios" class="comentario-card">
+    <mat-card-content>
+      <p>{{ c.comentario }}</p>
+      <p>⭐ {{ c.calificacion }}/5</p>
+      <small>👤 Usuario ID: {{ c.usuarioId }} — 🏨 Hotel ID: {{ c.hotelId }}</small>
+    </mat-card-content>
+  </mat-card>
+</div>

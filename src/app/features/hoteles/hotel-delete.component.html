@@ -1,0 +1,13 @@
+<div class="delete-container" *ngIf="hotel">
+  <mat-card>
+    <mat-card-title>⚠️ Confirmar eliminación</mat-card-title>
+    <mat-card-content>
+      <p>¿Seguro que deseas eliminar el hotel <strong>{{ hotel.nombre }}</strong> ubicado en {{ hotel.ciudad }}?</p>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button color="primary" routerLink="/hoteles">Cancelar</button>
+      <button mat-raised-button color="warn" (click)="eliminar()">Eliminar</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

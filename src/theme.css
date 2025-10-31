@@ -1,0 +1,12 @@
+:root{
+  --primary:#2e7d32;
+  --accent:#81c784;
+  --bg:#f9fbe7;
+  --card-bg:white;
+}
+body{font-family:Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:#1b1b1b}
+.dark { --primary:#1b5e20; --bg:#121212; --card-bg:#1a1a1a; color:#eaeaea }
+.app-shell{min-height:100vh;display:flex;flex-direction:column}
+.main-content{flex:1;padding:24px}
+.mat-toolbar{background:var(--primary) !important}
+.card{background:var(--card-bg);padding:12px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
